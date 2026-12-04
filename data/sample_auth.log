@@ -1,0 +1,7 @@
+
+{"__REALTIME_TIMESTAMP":"1796400000000000","SYSLOG_IDENTIFIER":"sshd","PRIORITY":"6","MESSAGE":"Accepted password for demo_user from 192.0.2.10"}
+{"__REALTIME_TIMESTAMP":"1796400060000000","SYSLOG_IDENTIFIER":"sshd","PRIORITY":"4","MESSAGE":"Failed password for demo_user from 192.0.2.20"}
+{"__REALTIME_TIMESTAMP":"1796400120000000","SYSLOG_IDENTIFIER":"sshd","PRIORITY":"4","MESSAGE":"Failed password for demo_user from 192.0.2.20"}
+{"__REALTIME_TIMESTAMP":"1796400180000000","SYSLOG_IDENTIFIER":"sudo","PRIORITY":"4","MESSAGE":"Authentication failure for demo_user"}
+{"__REALTIME_TIMESTAMP":"1796400240000000","SYSLOG_IDENTIFIER":"systemd","PRIORITY":"3","MESSAGE":"Demo service failed"}
+{"__REALTIME_TIMESTAMP":"1796400300000000","SYSLOG_IDENTIFIER":"systemd","PRIORITY":"6","MESSAGE":"Demo service started successfully"}

@@ -1,0 +1,44 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# IDE settings
+.vscode/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Private system logs
+data/private/
+*.log
+!data/sample_auth.log
+
+# Generated reports
+data/events.csv
+data/alerts.csv
+
+# Streamlit secrets
+.streamlit/secrets.toml
+# Mini SOC v2: local data and configuration
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+data/private/
+config.live.local.json
+*.sqlite3
+*.sqlite3-*
+*.pcap
+*.pcapng
+*.evtx
+*.log
+!data/sample_auth.log
+!data/demo_v2/router.log
+.streamlit/secrets.toml
