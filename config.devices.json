@@ -1,0 +1,16 @@
+{
+  "devices": [
+    {
+      "device_id": "DEV-001",
+      "device_name": "Windows Host",
+      "device_type": "Workstation",
+      "os_family": "Windows"
+    },
+    {
+      "device_id": "DEV-002",
+      "device_name": "Kali Linux",
+      "device_type": "SOC Server",
+      "os_family": "Kali Linux"
+    }
+  ]
+}
