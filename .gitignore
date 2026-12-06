@@ -42,3 +42,22 @@ config.live.local.json
 !data/sample_auth.log
 !data/demo_v2/router.log
 .streamlit/secrets.toml
+
+# Private artifacts
+/data/private/
+/data/privatechmod/
+/600/
+/700/
+config.live.local.json
+
+*.jsonl
+*.db
+*.db-*
+*.sqlite3
+*.sqlite3-*
+*.pcap
+*.pcapng
+
+# Synthetic fixtures
+!data/demo_v2/*.jsonl
+!data/demo_v2/router.log

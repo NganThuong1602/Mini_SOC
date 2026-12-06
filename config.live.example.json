@@ -1,0 +1,57 @@
+
+{
+    "database": "data/private/live_v2.sqlite3",
+    "interval": 5,
+    "sources": [
+        {
+            "name": "kali-journal",
+            "kind": "journal",
+            "device": "Kali Linux",
+            "initial_limit": 100,
+            "enabled": true
+        },
+        {
+            "name": "windows-host",
+            "kind": "windows",
+            "device": "Windows Host",
+            "path": "/media/sf_MiniSOCShare/windows.jsonl",
+            "enabled": true
+        },
+        {
+            "name": "windows-heartbeat",
+            "kind": "heartbeat",
+            "device": "Windows Host",
+            "path": "/media/sf_MiniSOCShare/windows-heartbeat.jsonl",
+            "enabled": true
+        },
+        {
+            "name": "router-export",
+            "kind": "router",
+            "device": "Lab Router",
+            "path": "data/private/router.log",
+            "enabled": false
+        },
+        {
+            "name": "suricata-eve",
+            "kind": "suricata",
+            "device": "Lab Suricata",
+            "path": "data/private/suricata/eve.json",
+            "append": true,
+            "enabled": false
+        },
+        {
+            "name": "wireshark-summary",
+            "kind": "wireshark",
+            "device": "Lab Network",
+            "path": "data/private/wireshark.csv",
+            "enabled": false
+        },
+        {
+            "name": "lab-device-heartbeat",
+            "kind": "heartbeat",
+            "device": "Lab Device",
+            "path": "data/private/heartbeat.jsonl",
+            "enabled": false
+        }
+    ]
+}
