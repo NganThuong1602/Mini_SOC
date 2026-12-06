@@ -61,3 +61,5 @@ config.live.local.json
 # Synthetic fixtures
 !data/demo_v2/*.jsonl
 !data/demo_v2/router.log
+/.streamlit/
+/gitignore-v2.txt
