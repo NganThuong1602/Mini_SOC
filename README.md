@@ -3,19 +3,19 @@
 
 # 🛡️ MINI SOC
 
-### Multi-source Security Monitoring, Log Analysis & Device Health Management
+### Multi-source Security Monitoring, Advanced Detection & Alert Management
 
 <p>
   <img src="https://img.shields.io/badge/Status-Active_Development-EAB308?style=for-the-badge" alt="Project Status"/>
-  <img src="https://img.shields.io/badge/Phase_7-Implemented-22C55E?style=for-the-badge" alt="Phase 7"/>
-  <img src="https://img.shields.io/badge/Tests-49%2F49_Passed-22C55E?style=for-the-badge" alt="Tests"/>
+  <img src="https://img.shields.io/badge/Phase_8-Implemented-22C55E?style=for-the-badge" alt="Phase 8"/>
+  <img src="https://img.shields.io/badge/Tests-153%2F153_Passed-22C55E?style=for-the-badge" alt="Automated Tests"/>
 </p>
 
 <p>
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
   <img src="https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white" alt="Kali Linux"/>
-  <img src="https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white" alt="PowerShell"/>
   <img src="https://img.shields.io/badge/Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows"/>
+  <img src="https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white" alt="PowerShell"/>
 </p>
 
 <p>
@@ -23,8 +23,15 @@
   <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite"/>
   <img src="https://img.shields.io/badge/Plotly-3F4F75?style=flat-square&logo=plotly&logoColor=white" alt="Plotly"/>
   <img src="https://img.shields.io/badge/Suricata-EF3B2D?style=flat-square" alt="Suricata"/>
-  <img src="https://img.shields.io/badge/Wireshark-1679A7?style=flat-square&logo=wireshark&logoColor=white" alt="Wireshark"/>
+  <img src="https://img.shields.io/badge/Wireshark-1679A7?style=flat-square" alt="Wireshark"/>
   <img src="https://img.shields.io/badge/VirtualBox-183A61?style=flat-square&logo=virtualbox&logoColor=white" alt="VirtualBox"/>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Dashboard_Pages-4-2563EB?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Registered_Devices-2-2563EB?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Detection-Rule_Based-7C3AED?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Monitoring-Local_Lab-0D9488?style=flat-square"/>
 </p>
 
 **Personal Cybersecurity Lab · SOC & SIEM Fundamentals · Defensive Security Engineering**
@@ -43,49 +50,62 @@
 
 ## Overview
 
-**Mini SOC** is a Python-based defensive security monitoring platform designed to simulate the core workflows of a Security Operations Center (SOC) in a controlled local laboratory.
+**Mini SOC** is a Python-based defensive security monitoring
+platform designed to reproduce selected workflows of a
+Security Operations Center (SOC) in a controlled local
+laboratory.
 
-The project collects, normalizes, analyzes, stores and visualizes security telemetry from multiple explicitly configured data sources. It also provides centralized device registration, heartbeat monitoring, source health assessment and automated operational alert management.
+The project collects, normalizes, analyzes, stores and
+visualizes security telemetry from explicitly configured
+devices and authorized data sources.
 
-Mini SOC combines the original Linux batch log analysis pipeline with an automated multi-source monitoring architecture in a single repository.
+It combines multi-source event collection, explainable
+rule-based detection, centralized device monitoring,
+operational health alerts, advanced event correlation,
+risk prioritization and manual analyst review.
 
 The project focuses on developing practical experience in:
 
 - Security Operations Center workflows.
 - Security Information and Event Management fundamentals.
 - Windows and Linux log analysis.
-- Security event monitoring and alert triage.
+- Multi-source event collection and normalization.
+- Rule-based security monitoring.
 - Network security telemetry analysis.
-- Rule-based threat detection.
 - Device availability and source health monitoring.
-- Operational alert lifecycle management.
-- Python automation and data engineering.
-- Security dashboard development.
+- Event correlation and time-window analysis.
+- Device risk prioritization.
+- MITRE ATT&CK candidate annotations.
+- Alert triage and evidence review.
+- Automated software testing.
+- Python automation and security dashboard development.
 
-This project is an educational prototype for hands-on defensive cybersecurity engineering, not a production-grade SIEM or enterprise SOC platform.
+Mini SOC is an educational defensive security prototype,
+not a production-grade SIEM or enterprise SOC platform.
 
 ---
 
 ## Project Highlights
 
-<div align="center">
+| Metric | Recorded Result |
+|---|---:|
+| Implementation milestone | Phase 8 |
+| Registered devices | 2 |
+| Configured source entries | 10 |
+| Advanced correlation rules | 2 |
+| Dashboard pages | 4 |
+| Runtime database types | 3 |
+| Automated tests passed | 153 |
+| Additional Phase 8 tests | 104 |
+| Collector polling delay | 5 seconds |
+| Health alert check interval | 10 seconds |
+| Correlation check interval | 15 seconds |
+| Automatic health alert recovery | Verified |
 
-| Metric | Validated Result |
-| :--- | :---: |
-| Registered Devices | **2** |
-| Enabled Data Sources | **6** |
-| Recorded Events | **4,242** |
-| Recorded Heartbeats | **387** |
-| Recorded Security Alerts | **9** |
-| Automated Tests | **49 / 49 Passed** |
-| Dashboard Pages | **3** |
-| Default Collector Polling Delay | **5 seconds** |
-| Health Alert Check Interval | **10 seconds** |
-| Automatic Alert Recovery | **Verified** |
+The test count represents a successful local test run.
 
-</div>
-
-The event, heartbeat and alert counts represent a recorded laboratory snapshot. They are not continuously updated repository metrics or production performance benchmarks.
+Configured source entries do not imply that every
+source is currently enabled or available.
 
 ---
 
@@ -93,506 +113,655 @@ The event, heartbeat and alert counts represent a recorded laboratory snapshot. 
 
 ### 1. Multi-source Log Collection
 
-Mini SOC supports multiple endpoint and network telemetry formats.
+Mini SOC supports multiple local telemetry formats:
 
-| Data Source | Format | Integration Status |
-| :--- | :--- | :--- |
-| Kali Linux Journal | systemd journal | Live validated |
-| Windows Event Logs | JSONL metadata | Live validated |
-| Windows Heartbeat | JSONL | Live validated |
-| Kali Heartbeat | JSONL | Live validated |
-| Suricata IDS | EVE JSON | Live validated |
-| Wireshark | CSV packet metadata | Live validated |
-| Router Syslog | Text / Syslog | Adapter tested; physical integration deferred |
+| Source | Collection Method |
+|---|---|
+| Linux Journal | Journal metadata and local messages |
+| Windows Event Logs | PowerShell metadata exporter |
+| Windows Heartbeat | Periodic timestamp snapshots |
+| Kali Heartbeat | Python heartbeat agent |
+| Suricata | Authorized EVE JSON export |
+| Wireshark | Windows loopback packet metadata |
+| Router Syslog | Optional supplied log files |
 
-The collector processes explicitly configured sources and maintains source-specific collection checkpoints where applicable.
+External sources are explicitly configured.
+
+The example configuration enables the Kali sources
+and leaves optional external integrations disabled.
+
+Physical router integration remains deferred.
 
 ### 2. Log Normalization
 
-Different log formats are converted into a consistent event schema containing fields such as:
+Source adapters transform incoming records into
+a common event representation:
 
-- Event ID.
-- Timestamp.
-- Source type.
-- Device name.
-- Event category.
-- Severity level.
-- Event message.
-- Network protocol.
-- Byte count.
-- Ingestion timestamp.
+| Field | Description |
+|---|---|
+| id | Stable event identifier |
+| timestamp | Normalized event timestamp |
+| source | Source adapter type |
+| device | Registered device label |
+| category | Normalized event category |
+| level | Normalized event level |
+| message | Local event description |
+| protocol | Available protocol metadata |
+| bytes | Available byte measurement |
+| ingested_at | Database ingestion timestamp |
 
-Normalized events are stored in SQLite for centralized monitoring and analysis.
+Normalized records support consistent filtering,
+storage, analysis and visualization.
 
-### 3. Security Detection Engine
+Some source adapters substitute ingestion time
+when an original timestamp is unavailable or invalid.
 
-The project contains two complementary detection pipelines.
+### 3. Basic Security Detection
 
-#### Batch Detection
+The live collector evaluates explainable security
+rules against individual normalized events.
 
-The original batch detector provides:
+Supported observations include:
 
-- Authentication event analysis.
-- Failed login identification.
-- Successful login counting.
-- Service error detection.
-- Basic repeated authentication failure correlation.
-- CSV-based event and alert reports.
+- Authentication failures.
+- Windows audit log clearing.
+- Windows service installations.
+- Service failures.
+- IDS signature observations.
+- IDS anomaly metadata.
+- Router warnings.
+- Generic system errors.
 
-#### Live Detection
-
-The automated detection engine evaluates normalized events using explainable security rules.
-
-| Rule ID | Severity | Detection Category |
-| :--- | :--- | :--- |
-| SOC-AUTH-01 | LOW | Authentication failure |
-| SOC-WIN-01 | HIGH | Windows audit log cleared |
-| SOC-WIN-02 | MEDIUM | Windows service installation |
-| SOC-SYS-01 | MEDIUM | Service failure |
-| SOC-IDS-01 | Dynamic | Suricata signature alert |
-| SOC-IDS-02 | LOW | Suricata anomaly |
-| SOC-ROUTER-01 | MEDIUM | Router warning |
-| SOC-SYS-02 | MEDIUM | System error |
-
-A rule match represents an observation requiring analyst review. It is not proof of a confirmed security incident.
-
-Advanced stateful correlation across live sources remains a future development objective.
+A rule match is an observation requiring review.
+It is not proof of a confirmed security incident.
 
 ### 4. Persistent Event Storage
 
-SQLite provides centralized storage for:
+SQLite provides local persistent storage.
 
-- Normalized security events.
-- Rule-based security alerts.
-- Source collection checkpoints.
-- Collector status.
-- Registered devices.
-- Operational health alerts.
+Core features include:
 
-The storage layer supports stable event identifiers, event deduplication and concurrent dashboard access through SQLite WAL mode.
+- Stable event identities.
+- Duplicate event prevention.
+- Security alert deduplication.
+- Collection checkpoints.
+- Source status tracking.
+- Transactional writes.
+- Concurrent monitoring reads using WAL mode.
+
+Private runtime databases are excluded from Git.
 
 ### 5. Device Registry
 
-Mini SOC maintains a registry of explicitly enrolled devices.
+The device registry maintains stable identities
+for explicitly enrolled devices.
 
-| Device ID | Device Name | Device Type | OS |
-| :--- | :--- | :--- | :--- |
-| DEV-001 | Windows Host | Workstation | Windows |
-| DEV-002 | Kali Linux | SOC Server | Kali Linux |
+| Device ID | Device Name | Role |
+|---|---|---|
+| DEV-001 | Windows Host | Workstation |
+| DEV-002 | Kali Linux | SOC Server |
 
-Device registry capabilities include:
+Device information includes the device identifier,
+display name, device type and operating system.
 
-- Unique and persistent device identifiers.
-- Device name validation.
-- Device type and operating system management.
-- Idempotent device registration.
-- Protection against duplicate device identities.
-- Preservation of previously collected events.
+Device registration is repeatable without
+creating duplicate device records.
 
-### 6. Heartbeat & Device Health Monitoring
+### 6. Device Health Monitoring
 
-Registered devices periodically generate heartbeat records.
+Heartbeat-based monitoring evaluates the
+responsiveness of registered device agents.
 
-The device health module calculates device responsiveness using the latest valid heartbeat timestamp.
+Supported states:
 
-| Status | Description |
-| :--- | :--- |
-| ONLINE | A valid heartbeat is within the configured freshness threshold |
-| OFFLINE | The last heartbeat exceeds the 90-second threshold |
-| UNKNOWN | No valid heartbeat is available |
-| CLOCK ERROR | A heartbeat timestamp exceeds the SOC clock by over 30 seconds |
+- ONLINE
+- OFFLINE
+- UNKNOWN
+- CLOCK ERROR
 
-Device health information includes:
+The default heartbeat timeout is 90 seconds.
 
-- Last seen timestamp.
-- Heartbeat age.
-- Total heartbeat count.
-- Valid heartbeat count.
-- Overdue heartbeat duration.
-- Current device status.
+Heartbeat availability measures agent responsiveness,
+not definitive physical device connectivity.
 
-Heartbeat status represents agent responsiveness rather than definitive physical device availability.
+### 7. Source Health Monitoring
 
-### 7. Data Source Health Monitoring
+Source health monitoring evaluates collector activity,
+successful polling and file freshness.
 
-Source health is evaluated independently from device health.
+Supported states include:
 
-A device can remain online while one of its log exporters or telemetry sources is unavailable.
+- ACTIVE
+- STALE
+- WAITING
+- ERROR
+- UNKNOWN
+- DISABLED
 
-| Status | Description |
-| :--- | :--- |
-| ACTIVE | Collector and source freshness checks are healthy |
-| STALE | Polling or file freshness threshold exceeded |
-| ERROR | Source collection error detected |
-| WAITING | Collector is waiting for source input |
-| DISABLED | Source disabled in configuration |
-| UNKNOWN | Insufficient or invalid health information |
+A successful collector poll does not necessarily
+mean that a source file contains fresh data.
 
-The default file freshness threshold is 90 seconds.
+### 8. Device Statistics
 
-Linux Journal sources are evaluated through collector polling health rather than file modification timestamps.
+Device statistics provide per-device summaries of:
 
-### 8. Per-device Statistics
-
-The device statistics module aggregates historical data for each registered device.
-
-Available statistics include:
-
-- Total events.
-- Total security alerts.
-- HIGH, MEDIUM and LOW severity counts.
-- Total heartbeat records.
-- Events grouped by source.
-- Configured, enabled and active source counts.
+- Normalized events.
+- Security alerts.
+- Severity distribution.
+- Heartbeat records.
+- Configured data sources.
+- Active data sources.
 - Suricata flow byte measurements.
-- Wireshark imported frame byte measurements.
+- Wireshark frame byte measurements.
 
-Suricata flow bytes and Wireshark frame bytes are intentionally displayed separately because they may represent overlapping traffic measurements.
+Suricata flow bytes and Wireshark frame bytes
+are reported separately to avoid misleading totals.
 
-### 9. Automated Health Alert Engine
+### 9. Operational Health Alerts
 
-The Health Alert Engine continuously evaluates device and source health.
+The Health Alert Engine identifies operational
+monitoring problems independently of security alerts.
 
-| Rule ID | Target | Condition | Priority |
-| :--- | :--- | :--- | :--- |
-| SOC-HEALTH-01 | Device | OFFLINE | HIGH |
-| SOC-HEALTH-02 | Device | CLOCK ERROR | MEDIUM |
-| SOC-HEALTH-03 | Source | STALE | MEDIUM |
-| SOC-HEALTH-04 | Source | ERROR | HIGH |
-| SOC-HEALTH-05 | Source | WAITING | LOW |
+Supported lifecycle states:
 
-Health alert capabilities include:
+- OPEN
+- RESOLVED
+- CLOSED
 
-- Automatic alert creation.
-- Persistent operational alert history.
-- Alert deduplication.
-- Condition and severity updates.
-- Automatic recovery detection.
-- Automatic alert resolution.
-- Closure of disabled or removed targets.
+Repeated observations update an existing open alert
+instead of generating unlimited duplicate records.
 
-Health alerts are stored separately from security alerts to avoid confusing operational failures with potential security incidents.
-
-### Health Alert Lifecycle
+Automatic recovery has been validated by stopping
+and restarting the local laboratory heartbeat agent.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> OPEN: Unhealthy condition detected
+    [*] --> OPEN: Unhealthy condition
     OPEN --> OPEN: Repeated observation
-    OPEN --> RESOLVED: Confirmed recovery
+    OPEN --> RESOLVED: Recovery
     OPEN --> CLOSED: Target disabled or removed
     RESOLVED --> [*]
     CLOSED --> [*]
 ```
 
-A new unhealthy episode creates a new alert record after the previous episode has ended.
+### 10. Advanced Detection Rule Registry
+
+Phase 8 introduces a validated JSON configuration
+for advanced correlation rules.
+
+Configuration file:
+
+`config.detection.json`
+
+The registry validates:
+
+- Rule identity.
+- Event category.
+- Severity.
+- Analysis policy.
+- Configuration schema.
+- Enabled or disabled state.
+
+### 11. Event Correlation
+
+The correlation engine groups related event records
+associated with the same registered device.
+
+It supports chronological processing, time-window
+analysis, evidence deduplication and deterministic
+finding identities.
+
+Correlation results preserve references to
+their underlying event records.
+
+### 12. Continuous Correlation Analysis
+
+The Correlation Monitor periodically reads the
+relevant live event records.
+
+It computes an input fingerprint to determine
+whether recalculation is required.
+
+Unchanged inputs reuse the existing analysis.
+
+Changed inputs are recalculated, including
+late-arriving event records.
+
+Derived findings are reconciled in a separate
+correlation database.
+
+### 13. Device Risk Scoring
+
+Each registered device receives an investigation
+priority score between 0 and 100.
+
+The default analysis window is 24 hours.
+
+The scoring model combines:
+
+- Severity-weighted security observations.
+- Severity-weighted correlation findings.
+
+Health alerts are excluded from security risk scoring.
+
+Risk scores are prioritization indicators,
+not probabilities of compromise.
+
+### 14. Alert Enrichment
+
+Alert enrichment provides additional context:
+
+- Registered device identity.
+- Device type and operating system.
+- Detection rule information.
+- Source adapter and event timestamp.
+- Evidence references.
+- Evidence availability.
+- Analyst review guidance.
+
+Missing or inconsistent evidence is reported
+explicitly rather than silently replaced.
+
+### 15. MITRE ATT&CK Mapping
+
+Selected detection rules receive conservative
+ATT&CK candidate annotations.
+
+Mapping states:
+
+- CANDIDATE
+- UNMAPPED
+- INSUFFICIENT EVIDENCE
+
+Generic system errors remain unmapped when
+behavioral context is insufficient.
+
+Candidate annotations require analyst verification.
+
+### 16. Analyst Review Management
+
+The analyst review module supports manual
+classification and investigation notes.
+
+Available statuses:
+
+- NEW
+- UNDER REVIEW
+- BENIGN
+- FALSE POSITIVE
+- NEEDS INVESTIGATION
+
+Each review creates a new history record.
+
+Review decisions do not delete original alerts,
+disable rules or automatically change risk scores.
+
+### 17. Detection Evaluation
+
+A reproducible synthetic benchmark evaluates
+the behavior of a service-event correlation rule.
+
+Supported metrics:
+
+- Confusion Matrix.
+- Accuracy.
+- Precision.
+- Recall.
+- F1-Score.
+- False Positive Rate.
+
+The benchmark operates without accessing
+private live monitoring databases.
 
 ---
 
 ## Architecture
 
-Mini SOC uses a modular architecture that separates collection, normalization, detection, storage, health monitoring and visualization.
-
 ### System Architecture
 
 ```mermaid
 flowchart TD
-
-    subgraph WINDOWS["WINDOWS HOST"]
-        WE["Windows Event Logs"]
-        PS["PowerShell Exporter"]
+    subgraph WIN["Windows Host"]
+        WE["Windows Event Exporter"]
         WH["Windows Heartbeat"]
-        SI["Suricata IDS"]
-        WI["Wireshark Metadata"]
-
-        WE --> PS
-        PS --> WH
+        IDS["Authorized Suricata Export"]
+        WS["Loopback Metadata Exporter"]
     end
 
     SF["VirtualBox Shared Folder"]
 
-    PS --> SF
+    WE --> SF
     WH --> SF
-    SI --> SF
-    WI --> SF
+    IDS --> SF
+    WS --> SF
 
-    subgraph KALI["KALI LINUX - SOC SERVER"]
-
+    subgraph KALI["Kali Linux SOC Server"]
         LJ["Linux Journal"]
         KH["Kali Heartbeat Agent"]
 
         LC["Live Collector"]
-        NR["Source Adapters / Normalization"]
-        DE["Security Detection Engine"]
+        NORM["Event Normalization"]
+        BASIC["Basic Detection Rules"]
 
-        DB[("SQLite Database")]
+        LIVE[("Live Database")]
 
-        DR["Device Registry"]
+        REG["Device Registry"]
         DH["Device Health"]
         SH["Source Health"]
-        DS["Device Statistics"]
-        HA["Health Alert Engine"]
+        STATS["Device Statistics"]
+        HEALTH["Health Alert Engine"]
+
+        RULES["Advanced Rule Registry"]
+        CORR["Correlation Monitor"]
+        ENGINE["Correlation Engine"]
+        CDB[("Correlation Database")]
+
+        RISK["Device Risk Scoring"]
+        ENRICH["Alert Enrichment"]
+        ATTACK["MITRE ATT&CK Mapping"]
+        REVIEW["Analyst Review"]
+        RDB[("Review Database")]
+
+        DASH["Streamlit Dashboard - 4 Pages"]
 
         LJ --> LC
         KH --> LC
+        LC --> NORM
+        NORM --> BASIC
+        BASIC --> LIVE
 
-        LC --> NR
-        NR --> DE
+        REG --> LIVE
 
-        NR --> DB
-        DE --> DB
+        LIVE --> DH
+        LIVE --> SH
+        LIVE --> STATS
 
-        DR --> DB
+        DH --> HEALTH
+        SH --> HEALTH
+        HEALTH --> LIVE
 
-        DB --> DH
-        DB --> SH
-        DB --> DS
+        LIVE --> CORR
+        RULES --> CORR
+        CORR --> ENGINE
+        ENGINE --> CDB
 
-        DH --> DS
-        SH --> DS
+        LIVE --> RISK
+        CDB --> RISK
 
-        DH --> HA
-        SH --> HA
+        LIVE --> ENRICH
+        CDB --> ENRICH
+        ENRICH --> ATTACK
 
-        HA --> DB
+        ATTACK --> REVIEW
+        REVIEW --> RDB
 
-        subgraph DASH["STREAMLIT DASHBOARD"]
-            UI1["Live Monitor"]
-            UI2["Device Management"]
-            UI3["Health Alert Center"]
-        end
-
-        DB --> UI1
-        DS --> UI2
-        DB --> UI3
+        LIVE --> DASH
+        STATS --> DASH
+        RISK --> DASH
+        ATTACK --> DASH
+        RDB --> DASH
+        DASH --> REVIEW
     end
 
     SF --> LC
-
-    ROUTER["Router Syslog - Deferred"] -.-> LC
-
-    classDef windows fill:#1D4ED8,stroke:#60A5FA,color:#FFFFFF
-    classDef linux fill:#166534,stroke:#22C55E,color:#FFFFFF
-    classDef database fill:#7C3AED,stroke:#A78BFA,color:#FFFFFF
-    classDef dashboard fill:#0F766E,stroke:#2DD4BF,color:#FFFFFF
-
-    class WE,PS,WH,SI,WI windows
-    class LJ,KH,LC,NR,DE,DR,DH,SH,DS,HA linux
-    class DB database
-    class UI1,UI2,UI3 dashboard
 ```
 
 ### Original Batch Pipeline
 
-The original Linux log analysis pipeline remains available for manual analysis and synthetic demonstrations.
+The original Linux log analysis pipeline remains
+available for isolated demonstrations.
 
 ```mermaid
 flowchart LR
+    A["Sample or Authorized Logs"]
+    B["Log Parser"]
+    C["Normalized Events CSV"]
+    D["Basic Detector"]
+    E["Alert Report CSV"]
 
-    A["Linux Journal"] --> B["Log Collector"]
-    B --> C["Log Parser"]
-
-    S["Synthetic Auth Logs"] --> C
-
-    C --> D["Normalized CSV"]
-    D --> E["Batch Detector"]
-    E --> F["Alert CSV / Report"]
+    A --> B --> C --> D --> E
 ```
 
-Both pipelines are maintained in the same repository.
+### Advanced Detection Pipeline
+
+```mermaid
+flowchart LR
+    A[("Live Events")]
+    B["Read-only Snapshot"]
+    C["Correlation"]
+    D[("Derived Findings")]
+    E["Risk and Evidence Analysis"]
+    F["Analyst Review"]
+
+    A --> B --> C --> D --> E --> F
+```
+
+The advanced analysis modules do not modify
+the original event and security alert records.
 
 ---
 
 ## Database Design
 
-The live database contains six principal application tables.
+Mini SOC uses three separate local database types.
 
-| Table | Purpose |
-| :--- | :--- |
-| `events` | Normalized endpoint and network events |
-| `alerts` | Rule-based security alerts |
-| `checkpoints` | Source collection progress |
-| `sources` | Collector status and source metadata |
-| `devices` | Registered device identities |
-| `health_alerts` | Operational health alert history |
+### Live Monitoring Database
+
+`data/private/live_v2.sqlite3`
+
+| Table | Responsibility |
+|---|---|
+| events | Normalized event records |
+| alerts | Basic security alerts |
+| checkpoints | Collection progress |
+| sources | Collector and source status |
+| devices | Registered device identities |
+| health_alerts | Operational alert history |
+
+### Correlation Database
+
+`data/private/correlation.sqlite3`
+
+| Table | Responsibility |
+|---|---|
+| correlation_alerts | Derived correlation findings |
+| correlation_evidence | Linked event references |
+| correlation_state | Analysis fingerprint and state |
+
+### Analyst Review Database
+
+`data/private/alert_reviews.sqlite3`
+
+| Table | Responsibility |
+|---|---|
+| alert_review_history | Manual review decisions and notes |
+
+The review database is created when the first
+manual review is recorded.
 
 ### Logical Relationships
 
 ```mermaid
 erDiagram
-
-    DEVICES ||--o{ EVENTS : "logical device association"
-    DEVICES ||--o{ SOURCES : "logical source association"
-    EVENTS ||--o{ ALERTS : "event reference"
-    DEVICES ||--o{ HEALTH_ALERTS : "device target"
-    SOURCES ||--o{ HEALTH_ALERTS : "source target"
-
-    DEVICES {
-        string device_id PK
-        string device_name UK
-        string device_type
-        string os_family
-        string registered_at
-    }
+    EVENTS ||--o{ ALERTS : produces
+    DEVICES ||..o{ EVENTS : associated_with
+    CORRELATION_ALERTS ||--o{ CORRELATION_EVIDENCE : contains
+    EVENTS ||..o{ CORRELATION_EVIDENCE : referenced_by
+    ALERTS ||..o{ ALERT_REVIEW_HISTORY : reviewed_as
+    CORRELATION_ALERTS ||..o{ ALERT_REVIEW_HISTORY : reviewed_as
 
     EVENTS {
-        string id PK
-        string timestamp
-        string source
-        string device
-        string category
-        string level
-        string message
-        string protocol
-        int bytes
-        string ingested_at
+        text id PK
+        text timestamp
+        text device
+        text category
+        text level
     }
 
     ALERTS {
-        string event_id
-        string rule
-        string severity
-        string title
+        text event_id PK, FK
+        text rule PK
+        text severity
+        text title
     }
 
-    SOURCES {
-        string name PK
-        string device
-        string kind
-        string status
-        string last_poll
-        string last_success
-        string detail
+    DEVICES {
+        text device_id PK
+        text device_name UK
+        text device_type
+        text os_family
     }
 
-    HEALTH_ALERTS {
-        int id PK
-        string target_type
-        string target_id
-        string rule
-        string severity
-        string condition
-        string state
-        string first_seen
-        string last_seen
-        string closed_at
-        string resolution_reason
+    CORRELATION_ALERTS {
+        text finding_id PK
+        text rule_id
+        text device
+        text severity
+        int event_count
+    }
+
+    CORRELATION_EVIDENCE {
+        text finding_id PK, FK
+        text event_id PK
+    }
+
+    ALERT_REVIEW_HISTORY {
+        int review_id PK
+        text alert_kind
+        text alert_id
+        text previous_status
+        text status
+        text note
+        text reviewed_at
     }
 ```
 
-The diagram illustrates logical data relationships. Not all displayed relationships are implemented as database foreign-key constraints.
+Dashed relationships represent logical associations.
 
-Security alerts are associated with normalized events, while operational alerts refer to affected devices or configured sources.
+Cross-database references are not enforced by
+SQLite foreign-key constraints.
 
 ---
 
 ## Dashboard
 
-Mini SOC provides a multi-page Streamlit interface for local security and operational monitoring.
+Mini SOC provides four Streamlit pages.
 
 ### 1. Live Monitor
 
-**Main application:** `dashboard/live_app.py`
+Features:
 
-The Live Monitor provides:
+- Live event and security alert statistics.
+- Event timelines.
+- Severity distribution.
+- Source status information.
+- Network metadata measurements.
+- Event and alert exploration.
 
-- Event and security alert counters.
-- Event and alert timelines.
-- Alert severity distribution.
-- Events grouped by source.
-- Network metadata statistics.
-- Collector source status.
-- Device heartbeat freshness.
-- Event explorer.
-- Security alert center.
-- Time-range and severity filters.
-- Configurable automatic refresh.
+File:
 
-The main page supports private live data and a separate synthetic database when that database is available.
+`dashboard/live_app.py`
 
 ### 2. Device Management
 
-**Page:** `dashboard/pages/01_Device_Management.py`
-
-The Device Management dashboard provides:
+Features:
 
 - Registered device inventory.
-- Online and offline device overview.
-- Unknown and clock error indicators.
-- Device selection and detailed information.
-- Last seen and heartbeat age.
+- Device heartbeat status.
+- Source freshness monitoring.
 - Per-device event and alert statistics.
-- Event source distribution.
-- Alert severity charts.
-- Network metadata statistics.
-- Individual source health information.
-- Automatic dashboard refresh.
+- Device-level network metadata.
+
+File:
+
+`dashboard/pages/01_Device_Management.py`
 
 ### 3. Health Alert Center
 
-**Page:** `dashboard/pages/02_Health_Alerts.py`
+Features:
 
-The Health Alert Center provides:
-
-- Total operational alerts.
-- Open, resolved and closed alert counters.
-- Open alert priority distribution.
-- Alert lifecycle visualization.
-- Historical health alert records.
-- Alert state and severity filters.
-- Device and source filters.
-- Individual alert details.
+- Operational alert overview.
+- Alert lifecycle states.
+- Severity and target filters.
+- Health alert history.
 - Automatic recovery information.
+
+File:
+
+`dashboard/pages/02_Health_Alerts.py`
+
+### 4. Advanced Detection Center
+
+Features:
+
+- Detection overview.
+- Device risk ranking.
+- Security and correlation alert explorer.
+- Device and evidence context.
+- MITRE ATT&CK candidate annotations.
+- Detection rule registry.
+- Manual analyst review.
+- Review history.
+- Time and alert filters.
+
+File:
+
+`dashboard/pages/03_Advanced_Detection.py`
+
+The advanced dashboard uses manual refresh to
+avoid interrupting analyst note entry.
+
+Alert summary metrics reflect the displayed
+records, while risk scoring evaluates all
+applicable records in the selected time window.
 
 ### Dashboard Navigation
 
 | Page | Local URL |
-| :--- | :--- |
+|---|---|
 | Live Monitor | `http://127.0.0.1:8502` |
 | Device Management | `http://127.0.0.1:8502/Device_Management` |
 | Health Alert Center | `http://127.0.0.1:8502/Health_Alerts` |
+| Advanced Detection | `http://127.0.0.1:8502/Advanced_Detection` |
 
-Dashboard pages use read-only database connections.
+Monitoring data is accessed read-only.
 
-The collector and Health Alert Engine run independently of the Streamlit session.
+Manual review submissions are stored in a
+separate private database.
 
 ---
 
 ## Technology Stack
 
-| Category | Technologies |
-| :--- | :--- |
-| Programming Languages | Python, PowerShell |
-| Operating Systems | Kali Linux, Windows |
-| Virtualization | Oracle VirtualBox |
-| Security Monitoring | Suricata IDS, Wireshark, TShark |
-| Endpoint Logs | Linux Journal, Windows Event Logs |
-| Data Formats | JSON, JSONL, CSV, Syslog, EVE JSON |
-| Data Processing | Python Standard Library, Pandas |
-| Database | SQLite, SQL |
-| Visualization | Streamlit, Plotly |
-| Automated Testing | pytest |
-| Development Tools | VS Code |
-| Version Control | Git, GitHub |
+| Technology | Purpose |
+|---|---|
+| Python | Collection, processing and analysis |
+| PowerShell | Windows metadata export |
+| SQLite | Local persistent storage |
+| Streamlit | Multi-page dashboard |
+| Pandas | Data processing and summaries |
+| Plotly | Interactive visualizations |
+| Pytest | Automated validation |
+| Kali Linux | SOC laboratory environment |
+| Windows | Monitored laboratory endpoint |
+| Suricata | Authorized IDS telemetry |
+| Wireshark / TShark | Local loopback metadata |
+| VirtualBox | Isolated laboratory environment |
+| Git & GitHub | Version control and documentation |
 
-### Development Environment
+### Recorded Development Environment
 
-- Python 3.14.8.
-- Linux-based SOC monitoring environment.
-- Windows monitored workstation.
-- VirtualBox file sharing.
-- Python virtual environment.
-- Local SQLite database.
+- Python 3.14.8
+- Pytest 9.2.0
+- Streamlit 1.68.0
+- Windows and Kali Linux
+- SQLite local databases
 
-Dependencies are maintained in one shared `requirements.txt` file.
-
-Compatibility with other Python versions and operating system configurations has not been fully established.
+See `requirements.txt` for project dependencies.
 
 ---
 
 ## Project Structure
-
-The following layout represents the Phase 7 implementation, including the locally validated modules and documentation intended for the Phase 7 repository update.
 
 ```text
 Mini_SOC/
@@ -607,7 +776,8 @@ Mini_SOC/
 │   ├── live_app.py
 │   └── pages/
 │       ├── 01_Device_Management.py
-│       └── 02_Health_Alerts.py
+│       ├── 02_Health_Alerts.py
+│       └── 03_Advanced_Detection.py
 │
 ├── data/
 │   └── sample_auth.log
@@ -615,7 +785,8 @@ Mini_SOC/
 ├── docs/
 │   ├── architecture.md
 │   ├── detection_rules.md
-│   └── device_monitoring.md
+│   ├── device_monitoring.md
+│   └── advanced_detection.md
 │
 ├── src/
 │   ├── __init__.py
@@ -633,7 +804,17 @@ Mini_SOC/
 │   ├── device_health.py
 │   ├── source_health.py
 │   ├── device_statistics.py
-│   └── health_alerts.py
+│   ├── health_alerts.py
+│   │
+│   ├── detection_registry.py
+│   ├── correlation_engine.py
+│   ├── correlation_store.py
+│   ├── correlation_monitor.py
+│   ├── risk_scoring.py
+│   ├── alert_enrichment.py
+│   ├── attack_mapping.py
+│   ├── alert_review.py
+│   └── detection_evaluation.py
 │
 ├── tests/
 │   ├── test_detector.py
@@ -642,173 +823,179 @@ Mini_SOC/
 │   ├── test_device_health.py
 │   ├── test_source_health.py
 │   ├── test_device_statistics.py
-│   └── test_health_alerts.py
+│   ├── test_health_alerts.py
+│   ├── test_detection_registry.py
+│   ├── test_correlation_engine.py
+│   ├── test_correlation_monitor.py
+│   ├── test_risk_scoring.py
+│   ├── test_alert_enrichment.py
+│   ├── test_attack_mapping.py
+│   ├── test_alert_review.py
+│   └── test_detection_evaluation.py
 │
 ├── config.devices.json
+├── config.detection.json
 ├── config.live.example.json
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
-### Local Runtime Files
-
-The following files are generated or configured locally and must not be committed if they contain private data.
+### Private Runtime Files
 
 | Path | Purpose |
-| :--- | :--- |
+|---|---|
 | `.venv/` | Python virtual environment |
-| `data/private/` | Private logs and runtime artifacts |
+| `config.live.local.json` | Local source configuration |
+| `data/private/` | Private monitoring artifacts |
 | `data/private/live_v2.sqlite3` | Live monitoring database |
-| `data/private/demo_v2.sqlite3` | Optional synthetic database |
-| `data/private/kali-heartbeat.jsonl` | Local heartbeat output |
-| `config.live.local.json` | Local collector configuration |
-| `.streamlit/` | Local Streamlit configuration |
-| `data/events.csv` | Generated batch event report |
-| `data/alerts.csv` | Generated batch alert report |
+| `data/private/correlation.sqlite3` | Correlation database |
+| `data/private/alert_reviews.sqlite3` | Analyst review database |
+| `data/private/kali-heartbeat.jsonl` | Local heartbeat snapshot |
+
+These files are generated locally and must not
+be committed when they contain private information.
 
 ---
 
 ## Validation Results
 
-### 1. Core Pipeline Validation
+### 1. Historical Phase 7 Monitoring Snapshot
 
-The original batch pipeline was validated using both real Linux journal entries and synthetic authentication records.
-
-| Validation | Observed Result |
-| :--- | :--- |
-| Linux journal collection | 100 records |
-| Batch normalization | 100 / 100 records processed |
-| Real Linux log detection | 0 rule matches in the tested snapshot |
-| Synthetic authentication dataset | 6 events |
-| Synthetic detection output | 5 alerts |
-| Synthetic alert severity | 2 LOW, 2 MEDIUM, 1 HIGH |
-
-Zero rule matches do not establish the absence of security threats.
-
-### 2. Multi-source Monitoring Validation
-
-The automated monitoring pipeline was validated with Linux, Windows and network metadata.
-
-A Phase 6 database integrity check recorded:
-
-| Metric | Result |
-| :--- | :---: |
-| Total Events | 2,170 |
-| Enabled Sources | 5 |
-| Duplicate Event IDs | 0 |
-| SQLite Integrity Check | PASS |
-| Core Pipeline Tests | 6 / 6 |
-
-Windows Event Log ingestion, Suricata EVE JSON ingestion and Wireshark CSV ingestion were verified in the local laboratory.
-
-### 3. Device Monitoring Validation
-
-A subsequent Phase 7 device statistics snapshot recorded:
-
-| Metric | Windows Host | Kali Linux | Total |
-| :--- | ---: | ---: | ---: |
-| Events | 3,640 | 602 | 4,242 |
-| Heartbeats | 358 | 29 | 387 |
-| Security Alerts | 0 | 9 | 9 |
-| Configured Active Integration Sources | 4 | 2 | 6 |
-
-The source counts describe the enrolled integration layout rather than source freshness at the time of the statistics snapshot.
-
-### Events by Source
-
-| Source | Recorded Events |
-| :--- | ---: |
-| Wireshark | 2,044 |
-| Suricata | 1,187 |
-| Linux Journal | 573 |
-| Heartbeat | 387 |
-| Windows Event Logs | 51 |
-| **Total** | **4,242** |
-
-### Network Metadata Measurements
-
-| Metric | Recorded Value |
-| :--- | ---: |
-| Suricata Flow Bytes | 167.95 MiB |
-| Wireshark Frame Bytes | 103.91 KiB |
-
-These measurements are separate and should not be added together.
-
-They represent imported metadata rather than a complete measurement of host network activity.
-
-### 4. Device & Source Health Validation
-
-The laboratory demonstrated:
-
-- Two successfully registered devices.
-- Both Windows and Kali receiving valid heartbeat records.
-- Six enabled sources reaching ACTIVE status.
-- Four unused sources classified as DISABLED.
-- Detection of stale source data.
-- Detection of overdue device heartbeat records.
-- Correct recovery after heartbeat restoration.
-
-### 5. Health Alert Lifecycle Validation
-
-The Health Alert Engine was validated through a controlled heartbeat interruption and recovery test.
+The following measurements were recorded during
+local Phase 7 validation.
 
 | Metric | Recorded Result |
-| :--- | ---: |
-| Total Health Alerts | 3 |
-| Open Alerts | 1 |
-| Automatically Resolved Alerts | 2 |
-| Closed Alerts | 0 |
+|---|---:|
+| Registered devices | 2 |
+| Enabled sources | 6 |
+| Normalized events | 4,242 |
+| Heartbeat records | 387 |
+| Security rule matches | 9 |
+| Duplicate event IDs | 0 |
+| SQLite integrity check | OK |
 
-Repeated health checks updated existing open alerts without creating duplicate records.
+Network metadata measurements:
 
-The two heartbeat-related alerts were automatically resolved after the heartbeat agent resumed operation.
+| Measurement | Recorded Value |
+|---|---:|
+| Suricata flow bytes | 167.95 MiB |
+| Wireshark frame bytes | 103.91 KiB |
 
-One operational alert remained open for a stale Suricata source.
+These measurements represent historical laboratory
+snapshots, not current live repository statistics.
 
-This test demonstrates operational monitoring and recovery behavior, not attack detection accuracy.
+The two network measurements must not be summed
+into a single traffic total.
 
-### 6. Automated Test Results
+### 2. Phase 8 Functional Validation
+
+| Capability | Recorded Status |
+|---|---|
+| Rule registry validation | Passed |
+| Synthetic correlation | Passed |
+| Evidence deduplication | Passed |
+| Late-event reconciliation | Passed |
+| Read-only live database integration | Passed |
+| Risk scoring | Passed |
+| Alert enrichment | Passed |
+| ATT&CK candidate annotation | Passed |
+| Synthetic analyst review lifecycle | Passed |
+| Advanced Detection overview | Observed running |
+| Synthetic benchmark | Passed |
+
+Full end-to-end dashboard interaction testing
+remains an additional validation task.
+
+### 3. Automated Test Results
 
 <div align="center">
 
-![Tests](https://img.shields.io/badge/Automated_Tests-49%2F49_Passed-22C55E?style=for-the-badge)
-![Failed](https://img.shields.io/badge/Failed-0-22C55E?style=for-the-badge)
+![Tests](https://img.shields.io/badge/Tests-153%2F153_Passed-22C55E?style=for-the-badge)
+![Failures](https://img.shields.io/badge/Failures-0-22C55E?style=for-the-badge)
 
 </div>
 
-| Test Module | Tests Passed |
-| :--- | ---: |
+| Test Group | Tests Passed |
+|---|---:|
 | Core Live Pipeline | 6 |
 | Device Registry | 8 |
 | Device Health | 8 |
 | Source Health | 9 |
 | Device Statistics | 8 |
 | Health Alert Engine | 10 |
-| **Total** | **49** |
+| Detection Rule Registry | 15 |
+| Correlation Engine | 15 |
+| Correlation Monitor | 12 |
+| Device Risk Scoring | 14 |
+| Alert Enrichment | 12 |
+| MITRE ATT&CK Mapping | 12 |
+| Analyst Review | 12 |
+| Detection Evaluation | 12 |
+| **Total** | **153** |
 
-The recorded Phase 7 test run completed successfully:
+Recorded local result:
 
 ```text
-============================ test session starts ============================
-
-collected 49 items
-
-tests/test_device_health.py         8 passed
-tests/test_device_manager.py        8 passed
-tests/test_device_statistics.py     8 passed
-tests/test_health_alerts.py        10 passed
-tests/test_live_v2.py                6 passed
-tests/test_source_health.py          9 passed
-
-=========================== 49 passed in 0.10s =============================
+153 passed in 0.22s
 ```
 
-This is a summarized representation of the recorded local test run on December 13, 2026.
+The result was recorded on December 13, 2026.
 
-The tests cover registration, validation, deduplication, source parsing, heartbeat classification, source freshness, statistics, operational alert creation and automatic recovery.
+Phase 8 adds 104 tests to the previous 49-test suite.
 
-These results do not represent code coverage, detection accuracy or production throughput.
+```mermaid
+xychart-beta
+    title "Automated Test Growth"
+    x-axis ["7", "8.1", "8.2", "8.3", "8.4", "8.5", "8.6", "8.7", "8.9"]
+    y-axis "Tests" 0 --> 160
+    bar [49, 64, 79, 91, 105, 117, 129, 141, 153]
+```
+
+Test counts and passing test results do not
+represent measured code coverage or production
+detection accuracy.
+
+### 4. Synthetic Detection Benchmark
+
+| Property | Value |
+|---|---|
+| Benchmark version | 1.0 |
+| Dataset | Synthetic |
+| Evaluation unit | Scenario |
+| Evaluated rule | SOC-CORR-002 |
+| Total scenarios | 8 |
+
+#### Confusion Matrix
+
+| Actual / Predicted | Positive | Negative |
+|---|---:|---:|
+| Positive | 3 | 1 |
+| Negative | 1 | 3 |
+
+#### Evaluation Metrics
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 75.00% |
+| Precision | 75.00% |
+| Recall | 75.00% |
+| F1-Score | 75.00% |
+| False Positive Rate | 25.00% |
+
+#### Error Analysis
+
+The false-positive scenario represents approved
+synthetic maintenance that produces service errors.
+
+The false-negative scenario represents an incident
+with incomplete synthetic telemetry.
+
+The benchmark evaluates one rule on eight manually
+designed scenarios.
+
+These results do not establish real-world attack
+detection accuracy or overall SOC effectiveness.
 
 ---
 
@@ -816,110 +1003,54 @@ These results do not represent code coverage, detection accuracy or production t
 
 ### Prerequisites
 
-- Python 3 with a compatible virtual environment.
-- Linux or Kali Linux for the SOC monitoring server.
+- Python with virtual environment support.
 - Git.
-- Access to explicitly authorized log data.
-- Windows and VirtualBox shared-folder access for optional Windows integration.
-
-The Windows telemetry exporters require the corresponding Windows tools and permissions.
+- Linux or Kali Linux.
+- Authorized local telemetry.
+- Windows and VirtualBox for optional integration.
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/NganThuong1602/Mini_SOC.git
-
 cd Mini_SOC
 ```
 
-### 2. Create a Python Virtual Environment
+### 2. Create a Virtual Environment
 
 ```bash
 python3 -m venv .venv
-
 source .venv/bin/activate
-```
-
-Install dependencies:
-
-```bash
 python -m pip install -r requirements.txt
 ```
 
 ### 3. Prepare Local Configuration
 
-Create a private data directory:
-
 ```bash
 mkdir -p data/private
-
 chmod 700 data/private
-
 umask 077
-```
 
-Create the local collector configuration without overwriting an existing configuration:
-
-```bash
 cp -n config.live.example.json config.live.local.json
 ```
 
-Review the local configuration before running the collector.
+Review the local source configuration before
+starting the collector.
 
-Enable only sources that are available in your authorized laboratory.
+Enable only explicitly authorized sources
+available in your laboratory.
 
-The Phase 7 example configuration defines the supported integrations, with optional external sources disabled until their paths and exporters are configured.
+Do not overwrite an existing local configuration.
 
-The configured database path should remain consistent across the collector, device registry, monitoring modules and dashboard.
-
-```text
-data/private/live_v2.sqlite3
-```
-
-Each data source must have a unique source name.
-
-### 4. Run the Original Batch Pipeline
-
-The included synthetic authentication log can be used without connecting external devices.
+### 4. Initialize the Heartbeat
 
 ```bash
-python src/log_parser.py data/sample_auth.log \
-    --output data/events.csv
+python agents/device_heartbeat.py \
+    --output data/private/kali-heartbeat.jsonl \
+    --once
 ```
-
-```bash
-python src/detector.py data/events.csv \
-    --output data/alerts.csv
-```
-
-Expected demonstration result:
-
-```text
-Events: 6
-Alerts: 5
-```
-
-For authorized Linux journal analysis:
-
-```bash
-python src/log_collector.py --limit 100
-```
-
-```bash
-python src/log_parser.py data/private/journal.jsonl \
-    --output data/private/events.csv
-```
-
-```bash
-python src/detector.py data/private/events.csv \
-    --output data/private/alerts.csv
-```
-
-The batch collector processes a snapshot rather than continuously monitoring sources.
 
 ### 5. Initialize the Live Database
-
-Run the collector once:
 
 ```bash
 python -m src.live_monitor \
@@ -927,85 +1058,92 @@ python -m src.live_monitor \
     --once
 ```
 
-This initializes the live database and processes the currently available enabled sources.
-
-Missing source files are reported as WAITING.
-
 ### 6. Initialize the Device Registry
 
 ```bash
-python -m src.device_manager
+python -m src.device_manager \
+    --config config.devices.json \
+    --database data/private/live_v2.sqlite3
 ```
 
-Expected result on a fresh live database:
+Device names must match the corresponding
+device labels in the collector configuration.
 
-```text
-New devices      : 2
-Existing devices : 0
+### 7. Initialize Health Monitoring
+
+```bash
+python -m src.health_alerts --once
 ```
 
-Running the command again should report:
+### 8. Initialize Advanced Detection
 
-```text
-New devices      : 0
-Existing devices : 2
+```bash
+python -m src.detection_registry
+python -m src.correlation_monitor --once
 ```
 
-Device names in `config.devices.json` must match the corresponding device labels in the local collector configuration.
+The correlation database is created automatically.
 
-### 7. Optional Windows Integration
+The review database is not required until the
+first manual analyst review.
 
-The Windows integration uses a locally configured shared folder.
+### 9. Optional Windows Integration
 
-Example laboratory layout:
+Example laboratory shared folder:
 
 ```text
 Windows:
 D:\ANM\MiniSOC-Share\
 
-Kali Linux:
+Kali:
 /media/sf_MiniSOCShare/
 ```
 
-These paths are configurable examples and may differ between installations.
-
-The shared folder is preferably mounted read-only from the monitoring VM.
-
-Available Windows integration files include:
+Supported exporter files:
 
 - `agents/export_windows.ps1`
 - `agents/export_wireshark.ps1`
 
-The Windows Event Log Exporter generates:
+Expected local export files:
 
 ```text
 windows.jsonl
 windows-heartbeat.jsonl
-```
-
-The Wireshark metadata exporter generates:
-
-```text
+suricata-live/eve.json
 wireshark-live/packets.csv
 ```
 
-The Wireshark exporter is restricted to local Windows loopback metadata.
+Only enable the corresponding sources when the
+authorized exporters and configured paths exist.
 
-Suricata integration consumes EVE JSON output from an independently configured and authorized laboratory sensor.
+The Wireshark exporter is restricted to local
+Windows loopback metadata.
 
-The collector imports metadata without performing automatic network discovery.
+The Windows Event Log Exporter reads System
+and Application channels by default.
 
-**Windows PowerShell compatibility note:** Some Windows PowerShell 5.1 environments require `[NullString]::Value` instead of `$null` as the third argument to `File.Replace()` in the Windows Event Log Exporter. Verify that the locally tested compatibility correction is present before reproducing the Windows setup.
+Security channel access is optional and requires
+appropriate authorization.
 
-Router Syslog integration remains optional and is not required to run the core monitoring system.
+The monitoring VM should preferably access
+the shared folder in read-only mode.
+
+**Compatibility note:** The Windows Event Log
+Exporter currently uses `$null` in `File.Replace()`.
+Some Windows PowerShell environments require the
+locally tested `[NullString]::Value` correction.
+
+Physical router integration and ET Open validation
+remain deferred.
 
 ---
 
 ## Running the Monitoring System
 
-Start each continuous process in a separate terminal from the project root.
+Start each continuous process in a separate
+terminal from the project root.
 
-Activate the virtual environment in each Kali terminal:
+Activate the virtual environment in each terminal:
 
 ```bash
 source .venv/bin/activate
@@ -1019,8 +1157,6 @@ python agents/device_heartbeat.py \
     --interval 15
 ```
 
-The agent updates the local heartbeat timestamp periodically.
-
 ### Terminal 2 - Live Collector
 
 ```bash
@@ -1028,44 +1164,19 @@ python -m src.live_monitor \
     --config config.live.local.json
 ```
 
-The collector continuously processes configured sources.
-
-Example console output:
-
-```text
-kali-journal: 2 new, 2 read, 0 invalid
-windows-host: 0 new, 4 read, 0 invalid
-windows-heartbeat: 1 new, 1 read, 0 invalid
-windows-suricata: 2 new, 2 read, 0 invalid
-windows-wireshark: 8 new, 8 read, 0 invalid
-kali-heartbeat: 1 new, 1 read, 0 invalid
-```
-
-The counts above are illustrative.
-
 ### Terminal 3 - Health Alert Engine
 
 ```bash
 python -m src.health_alerts --interval 10
 ```
 
-The engine periodically evaluates device and source health.
-
-For a single health check:
+### Terminal 4 - Correlation Monitor
 
 ```bash
-python -m src.health_alerts --once
+python -m src.correlation_monitor --interval 15
 ```
 
-Example console output:
-
-```text
-Created: 0 | Updated: 1 | Resolved: 0 | Closed: 0 | Open alerts: 1
-```
-
-Repeated updates to the same open alert demonstrate alert deduplication.
-
-### Terminal 4 - Streamlit Dashboard
+### Terminal 5 - Streamlit Dashboard
 
 ```bash
 python -m streamlit run dashboard/live_app.py \
@@ -1073,91 +1184,100 @@ python -m streamlit run dashboard/live_app.py \
     --server.port 8502
 ```
 
-Open the local application:
+Open:
 
 **http://127.0.0.1:8502**
 
-Use the sidebar to navigate between the Live Monitor, Device Management and Health Alert Center.
+Use the sidebar to navigate between the
+four dashboard pages.
 
 ### Process Overview
 
-| Environment | Process | Default Interval |
-| :--- | :--- | :--- |
-| Windows | Event Log Exporter | 15 seconds |
-| Windows | Heartbeat Export | 15 seconds |
-| Windows | Wireshark Metadata Exporter | 15-second capture windows |
-| Windows | Suricata IDS | Independent sensor |
-| Kali Linux | Heartbeat Agent | 15 seconds |
-| Kali Linux | Live Collector | 5-second delay after polling |
-| Kali Linux | Health Alert Engine | 10-second delay after checking |
-| Kali Linux | Streamlit Dashboard | Configurable refresh |
+| Process | Default Interval |
+|---|---|
+| Kali Heartbeat Agent | 15 seconds |
+| Live Collector | 5-second polling delay |
+| Health Alert Engine | 10-second check delay |
+| Correlation Monitor | 15-second check delay |
+| Live and Health Dashboards | Configurable refresh |
+| Advanced Detection Dashboard | Manual refresh |
 
-The system uses independent processes rather than a single automatic startup service.
+The system uses independent monitoring processes.
 
-Avoid running multiple instances of the same collector or health monitoring worker against the same live database.
+Avoid running duplicate collector or analysis
+workers against the same database.
 
 ---
 
 ## Command-line Monitoring
 
-Mini SOC also provides terminal-based reports.
-
-### Device Registry
+### Device Registry and Health
 
 ```bash
 python -m src.device_manager
-```
-
-### Device Health
-
-```bash
 python -m src.device_health
-```
-
-Example:
-
-```text
-Total devices : 2
-Online        : 2
-Offline       : 0
-Unknown       : 0
-Clock errors  : 0
-```
-
-### Source Health
-
-```bash
 python -m src.source_health
-```
-
-Example:
-
-```text
-Total sources : 10
-Enabled       : 6
-Active        : 6
-Stale         : 0
-Error         : 0
-Waiting       : 0
-Disabled      : 4
-Unknown       : 0
-```
-
-### Device Statistics
-
-```bash
 python -m src.device_statistics
 ```
 
-### Continuous Health Report
+### Detection Rule Registry
 
 ```bash
-watch -n 5 .venv/bin/python -m src.device_health
+python -m src.detection_registry
 ```
 
-All displayed status examples assume the relevant agents and sources are functioning.
+### Synthetic Correlation Demo
 
-Actual results depend on the local monitoring environment.
+```bash
+python -m src.correlation_engine --demo
+```
+
+### Device Risk Scoring
+
+```bash
+python -m src.risk_scoring --hours 24
+python -m src.risk_scoring --hours 168
+```
+
+### Alert Enrichment
+
+```bash
+python -m src.alert_enrichment --limit 5
+```
+
+### MITRE ATT&CK Mapping
+
+```bash
+python -m src.attack_mapping --limit 5
+```
+
+### Analyst Review
+
+```bash
+python -m src.alert_review demo
+python -m src.alert_review list --limit 5
+python -m src.alert_review history
+```
+
+The demo uses an in-memory database and does
+not create real analyst review records.
+
+### Detection Evaluation
+
+```bash
+python -m src.detection_evaluation
+python -m src.detection_evaluation --json
+```
+
+### Original Batch Demonstration
+
+```bash
+python src/log_parser.py data/sample_auth.log \
+    --output data/events.csv
+
+python src/detector.py data/events.csv \
+    --output data/alerts.csv
+```
 
 ---
 
@@ -1166,87 +1286,98 @@ Actual results depend on the local monitoring environment.
 Run the complete test suite:
 
 ```bash
+python -m pytest -q tests/
+```
+
+Run the tests with detailed output:
+
+```bash
 python -m pytest -v tests/
 ```
 
-Run individual test modules:
+Run selected Phase 8 modules:
 
 ```bash
-python -m pytest -v tests/test_live_v2.py
-
-python -m pytest -v tests/test_device_manager.py
-
-python -m pytest -v tests/test_device_health.py
-
-python -m pytest -v tests/test_source_health.py
-
-python -m pytest -v tests/test_device_statistics.py
-
-python -m pytest -v tests/test_health_alerts.py
+python -m pytest -v tests/test_correlation_engine.py
+python -m pytest -v tests/test_correlation_monitor.py
+python -m pytest -v tests/test_risk_scoring.py
+python -m pytest -v tests/test_alert_enrichment.py
+python -m pytest -v tests/test_attack_mapping.py
+python -m pytest -v tests/test_alert_review.py
+python -m pytest -v tests/test_detection_evaluation.py
 ```
 
-Expected result for the completed Phase 7 implementation:
+Check Python syntax:
 
-```text
-49 passed
+```bash
+python -m compileall -q src dashboard agents tests
 ```
 
-The Phase 7 test suite uses synthetic records, temporary databases and in-memory SQLite databases.
+The tests use synthetic records, temporary files
+and isolated SQLite databases.
 
-Private live logs are not required to execute the automated tests.
+Private live logs are not required.
 
-The current validation results were obtained locally. A fresh repository checkout should be tested independently.
+The recorded validation was performed locally.
+A fresh repository checkout should be tested
+independently.
 
 ---
 
 ## Security & Privacy
 
-Mini SOC is designed for defensive monitoring in a controlled local laboratory.
+Mini SOC is designed for authorized local
+defensive monitoring.
 
-The project follows these privacy principles:
+Project safeguards include:
 
-- Monitor only explicitly enrolled devices and authorized data sources.
-- Do not perform automatic network discovery.
-- Keep the dashboard bound to localhost.
-- Use read-only dashboard database connections.
-- Avoid publishing real endpoint logs or network captures.
-- Store private runtime artifacts in ignored directories.
-- Separate synthetic demonstrations from real monitoring data.
-- Review staged files before committing changes.
-- Use sanitized or synthetic data in public screenshots.
-- Never commit credentials, access tokens or private configuration.
+- Explicit device and source configuration.
+- No automatic network discovery.
+- Local-only dashboard access.
+- Stable event identifiers and deduplication.
+- Read-only advanced analysis connections.
+- Separate analyst review storage.
+- Private runtime database storage.
+- Synthetic evaluation datasets.
+- No automatic confirmation of attacks.
+- No automatic alert suppression from review decisions.
 
-Windows Event Log exports contain event metadata rather than full message bodies, usernames or credentials.
+Do not commit:
 
-Wireshark exports contain limited packet metadata rather than packet payloads.
-
-Git ignore rules reduce the risk of accidentally publishing private artifacts but do not replace reviewing tracked files or repository history.
+- Credentials or personal access tokens.
+- Private system logs.
+- Live SQLite databases.
+- Packet captures.
+- Sensitive local configuration.
+- Personal investigation notes.
+- Unsanitized dashboard screenshots.
 
 ---
 
 ## Known Limitations
 
-Mini SOC is currently a small-scale educational security monitoring prototype.
-
-Its current limitations include:
-
-- Near-real-time polling rather than guaranteed real-time ingestion.
-- Limited scalability due to SQLite-based local storage.
-- Potential collection gaps during exporter or collector downtime.
-- Snapshot-based collection for some Windows telemetry sources.
-- No production-grade log rotation and data retention policy.
-- File freshness is not definitive proof of process availability.
-- Heartbeat freshness does not prove physical device connectivity.
-- Live detection primarily evaluates individual normalized events.
-- No advanced cross-source live event correlation yet.
-- No measured precision, recall or F1-score for live detection.
+- Polling-based monitoring rather than guaranteed
+  real-time event delivery.
+- Snapshot collection may miss records during downtime.
+- Some timestamps represent ingestion time.
+- SQLite is intended for a small local laboratory.
+- Correlation recalculates relevant snapshots rather
+  than maintaining a scalable streaming state.
+- Independent database snapshots may temporarily differ.
+- Correlation findings may change after reconciliation.
+- Analysis timestamps do not establish worker availability.
+- Risk weights have not been independently calibrated.
+- Basic and correlation risk evidence may overlap.
+- ATT&CK mapping coverage has not been measured.
+- Review history is not tamper-proof.
 - No enterprise authentication or role-based access control.
-- Independent monitoring processes require manual startup.
-- No production-grade incident management workflow.
+- No production-grade incident management yet.
+- Full automated UI testing remains incomplete.
+- Log rotation and retention remain future work.
 - Physical Router Syslog integration remains deferred.
-- ET Open rule integration and validation remain incomplete.
-
-Security alerts require further investigation before being classified as confirmed incidents.
+- ET Open integration and validation remain incomplete.
+- Synthetic benchmark results are limited to one rule
+  and eight manually designed scenarios.
 
 ---
 
@@ -1254,92 +1385,93 @@ Security alerts require further investigation before being classified as confirm
 
 ### Phase 1 - Environment Setup
 
-- [x] Configure Kali Linux development environment.
-- [x] Configure Python virtual environment.
-- [x] Initialize Git and project structure.
-- [x] Configure development tools.
+- [x] Kali Linux laboratory environment.
+- [x] Python virtual environment.
+- [x] Git repository initialization.
+- [x] Project structure.
 
 ### Phase 2 - Log Collection & Normalization
 
 - [x] Linux journal collection.
-- [x] Structured log parsing.
-- [x] CSV normalization.
-- [x] Synthetic authentication dataset.
+- [x] Log parsing.
+- [x] Normalized event representation.
+- [x] CSV event reports.
 
 ### Phase 3 - Basic Detection Engine
 
-- [x] Authentication event analysis.
-- [x] Failed login detection.
-- [x] Service error detection.
-- [x] Basic batch event correlation.
-- [x] Severity-based security alerts.
+- [x] Explainable security rules.
+- [x] Severity classification.
+- [x] Basic alert reports.
+- [x] Synthetic demonstration.
 
 ### Phase 4 - Automated Monitoring
 
-- [x] Continuous source collection.
-- [x] SQLite event storage.
+- [x] Continuous collector.
+- [x] Persistent SQLite storage.
 - [x] Event deduplication.
-- [x] Source checkpoints.
-- [x] Streamlit Live Monitor.
+- [x] Collection checkpoints.
+- [x] Live monitoring dashboard.
 
 ### Phase 5 - Windows Integration
 
-- [x] Windows Event Log Exporter.
-- [x] Windows heartbeat metadata.
-- [x] VirtualBox shared-folder integration.
-- [x] Windows event ingestion.
-- [x] Multi-source dashboard validation.
+- [x] Windows event metadata exporter.
+- [x] Windows heartbeat exporter.
+- [x] Shared-folder integration.
+- [x] Multi-device event collection.
 
 ### Phase 6 - Network Security Monitoring
 
-- [x] Suricata EVE JSON integration.
-- [x] Suricata offline validation.
-- [x] Suricata live metadata ingestion.
-- [x] Wireshark CSV integration.
-- [x] Automated Wireshark metadata exporter.
+- [x] Suricata EVE JSON ingestion.
+- [x] Wireshark loopback metadata integration.
 - [x] Network metadata visualization.
-- [x] Database integrity validation.
-- [ ] Complete ET Open rule validation.
-- [ ] Validate physical Router Syslog integration.
+- [x] Synthetic router log support.
+- [ ] Physical router integration.
+- [ ] ET Open integration and validation.
 
 ### Phase 7 - Device Monitoring & Health Management
 
-- [x] Device Registry.
-- [x] Unique device identities.
-- [x] Windows and Kali heartbeat monitoring.
-- [x] Device Health Monitoring.
-- [x] Source Health Monitoring.
-- [x] Per-device Statistics.
+- [x] Device registry.
+- [x] Heartbeat-based device health.
+- [x] Source health monitoring.
+- [x] Device statistics.
 - [x] Device Management Dashboard.
-- [x] Automated Health Alert Engine.
-- [x] Health Alert Center.
-- [x] Operational alert deduplication.
+- [x] Operational Health Alert Engine.
 - [x] Automatic recovery validation.
+- [x] Health Alert Center.
 - [x] 49 automated tests passed.
-- [ ] Final documentation and repository synchronization.
 
 ### Phase 8 - Advanced Detection Engine
 
-- [ ] Advanced detection rule architecture.
-- [ ] Stateful event correlation.
-- [ ] Time-window event analysis.
-- [ ] Device risk scoring.
-- [ ] Alert enrichment.
-- [ ] MITRE ATT&CK mapping.
-- [ ] False-positive management.
-- [ ] Detection evaluation with labeled synthetic datasets.
-- [ ] Advanced detection dashboard.
+- [x] 8.1 - Detection Rule Architecture.
+- [x] 8.2 - Event Correlation Engine.
+- [x] 8.3 - Time-window Analysis.
+- [x] 8.4 - Device Risk Scoring.
+- [x] 8.5 - Alert Enrichment.
+- [x] 8.6 - MITRE ATT&CK Mapping.
+- [x] 8.7 - False Positive Management.
+- [x] 8.8 - Advanced Detection Dashboard.
+- [x] 8.9 - Synthetic Detection Evaluation.
+- [x] 8.10 - Phase 8 source synchronization.
+- [x] 153 automated tests passed.
+
+Remaining validation:
+
+- [ ] Full end-to-end analyst review UI testing.
+- [ ] Independent reproducibility testing.
+- [ ] Broader detection evaluation.
 
 ### Phase 9 - Incident Management & Optimization
 
+- [ ] Incident data model.
+- [ ] Incident creation and alert linking.
 - [ ] Incident lifecycle management.
-- [ ] Analyst investigation workflow.
-- [ ] Incident timelines and reporting.
-- [ ] Log rotation.
-- [ ] Database retention policies.
-- [ ] Performance evaluation.
-- [ ] Integration testing.
-- [ ] GitHub Actions continuous integration.
+- [ ] Investigation timelines.
+- [ ] Incident reporting.
+- [ ] Incident Management Dashboard.
+- [ ] Log rotation and database retention.
+- [ ] Performance optimization.
+- [ ] Integration testing and continuous integration.
+- [ ] Technical documentation update.
 
 ### Phase 10 - Documentation & Release
 
@@ -1354,28 +1486,25 @@ Security alerts require further investigation before being classified as confirm
 
 ## Documentation
 
-Additional technical documentation for the project is maintained in the `docs/` directory.
-
 | Document | Description |
-| :--- | :--- |
-| [System Architecture](docs/architecture.md) | Architecture, components and data flow |
-| [Detection Rules](docs/detection_rules.md) | Security rules and operational health rules |
-| [Device Monitoring](docs/device_monitoring.md) | Device registry, heartbeat, source health and operational alert management |
+|---|---|
+| [System Architecture](docs/architecture.md) | Components, data flow and database design |
+| [Detection Rules](docs/detection_rules.md) | Security, correlation and health rules |
+| [Device Monitoring](docs/device_monitoring.md) | Device registry and operational monitoring |
+| [Advanced Detection](docs/advanced_detection.md) | Phase 8 implementation and evaluation |
 
 ---
 
 ## References
 
 - [Python Documentation](https://docs.python.org/3/)
-- [systemd journalctl](https://www.freedesktop.org/software/systemd/man/latest/journalctl.html)
-- [PowerShell Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent)
-- [Suricata EVE JSON Documentation](https://docs.suricata.io/en/latest/output/eve/eve-json-output.html)
-- [Wireshark User's Guide](https://www.wireshark.org/docs/wsug_html_chunked/)
-- [Streamlit Documentation](https://docs.streamlit.io/)
-- [Streamlit Fragments](https://docs.streamlit.io/develop/api-reference/execution-flow/st.fragment)
 - [SQLite Documentation](https://www.sqlite.org/docs.html)
-- [pytest Documentation](https://docs.pytest.org/)
+- [Streamlit Documentation](https://docs.streamlit.io/)
+- [Plotly Documentation](https://plotly.com/python/)
+- [Pytest Documentation](https://docs.pytest.org/)
 - [MITRE ATT&CK](https://attack.mitre.org/)
+- [Suricata Documentation](https://docs.suricata.io/)
+- [Wireshark Documentation](https://www.wireshark.org/docs/)
 
 ---
 
@@ -1385,24 +1514,18 @@ Additional technical documentation for the project is maintained in the `docs/` 
 
 ### NganThuong1602
 
-**Cybersecurity · Security Operations · Defensive Security Engineering**
+**Cybersecurity Student | SOC & Defensive Security Enthusiast**
 
 <a href="https://github.com/NganThuong1602">
-  <img src="https://img.shields.io/badge/GitHub-NganThuong1602-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Profile"/>
+  <img src="https://img.shields.io/badge/GitHub-NganThuong1602-181717?style=for-the-badge&logo=github"/>
 </a>
-
-<p>
-  <img src="https://img.shields.io/badge/Focus-Security_Operations-0F766E?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Focus-Blue_Team-2563EB?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Focus-Detection_Engineering-7C3AED?style=flat-square"/>
-</p>
 
 ---
 
-**Learning cybersecurity through hands-on defensive engineering.**
+**Mini SOC**
 
-*Collect · Normalize · Detect · Monitor · Investigate · Improve*
+*Learn · Monitor · Analyze · Investigate · Improve*
 
-⭐ If you find this project useful, consider starring the repository.
+Built for authorized defensive security education.
 
 </div>
