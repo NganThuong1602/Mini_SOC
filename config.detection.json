@@ -1,0 +1,26 @@
+
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "rule_id": "SOC-CORR-001",
+      "title": "Repeated authentication failures",
+      "description": "Review multiple authentication failure records associated with the same enrolled device.",
+      "category": "authentication_failure",
+      "severity": "MEDIUM",
+      "window_seconds": 300,
+      "min_events": 5,
+      "enabled": true
+    },
+    {
+      "rule_id": "SOC-CORR-002",
+      "title": "Repeated service failures",
+      "description": "Review multiple service failure records associated with the same enrolled device.",
+      "category": "service_failure",
+      "severity": "MEDIUM",
+      "window_seconds": 300,
+      "min_events": 3,
+      "enabled": true
+    }
+  ]
+}
